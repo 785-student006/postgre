@@ -6,4 +6,89 @@
 -- select '’S“–ŽÒ@' || emp_name || '@‚Ì’a¶“ú‚Í@' || birthday || '@‚Å‚·B@' as ’a¶“ú from employee;
 -- select emp_name, to_char(birthday,'Day, Month DD,YYYY') from employee;
 -- select emp_name, to_char(sal, '9G999G999D99') from employee;
-select emp_name, birthday, sal, comm, sal + coalesce(comm,0) from employee;
+-- select emp_name, birthday, sal, comm, sal + coalesce(comm,0) from employee;
+-- select emp_name,
+--         case 
+--             when gender = 1 then '’j«'
+--                             else '—«'
+--             end
+-- from employee;
+
+-- select emp_name,
+--         case gender
+--             when 1 then '’j«'
+--                    else '—«'
+--             end
+-- from employee;
+
+-- select emp_name,
+--        birthday,
+--        sal,
+--        comm, sal + case when comm is null then 0 
+--                                           else comm end as ŒŽŽû
+-- from employee;
+-- select * from employee order by hiredate;
+-- select * from employee order by sal desc;
+-- select * from employee order by gender desc, sal;
+
+-- select emp_name, birthday, sal, comm, sal + 
+--     case when comm is null then 0 
+--                            else comm
+--     end as ŒŽŽû
+-- from employee order by 2 desc;
+
+-- select * from employee order by sal asc limit 3;
+-- select * from employee order by sal desc limit 3 offset 1;
+-- select * from product;
+-- select prod_name, cost, discount from product;
+-- select prod_name, cost, discount, cost * discount as Š„ˆø‰¿Ši from product;
+-- select prod_name, cost, discount, cost *
+--     case when discount is null then 1
+--                                else discount
+--     end as Š„ˆø‰¿Ši 
+-- from product; 
+
+-- select prod_name, cost, discount, to_char(cost *
+--     case when discount is null then 1
+--                                else discount
+--     end, '99G999D99') as Š„ˆø‰¿Ši
+-- from product;
+
+-- select prod_name, cost, discount, to_char(cost *
+--     case when discount is null then 1
+--                                else discount
+--     end, '99G999D99') as Š„ˆø‰¿Ši
+-- from product order by Š„ˆø‰¿Ši desc;
+
+-- select prod_name, cost, discount, to_char(cost *
+--     case when discount is null then 1 
+--                                else discount
+--     end, '99G999D99') as Š„ˆø‰¿Ši
+-- from product order by 4 desc;
+
+-- select emp_name, sal from employee where sal >= 2000;
+-- select emp_name, sal, gender from employee where gender = 2;
+-- select emp_name, sal from employee where emp_name = 'ˆÀ•” O]';
+-- select emp_name, sal, birthday from employee where birthday >= '1980-01-01';
+-- select emp_name, sal from employee where sal >= 2000 and sal <= 3000;
+-- select emp_name, sal from employee where sal between 2000 and 3000;
+-- select emp_name, sal, gender from employee where gender = 2 and sal >= 2000;
+-- select emp_name, sal, emp_id from employee where emp_id = 2 or emp_id = 4 or emp_id = 7;
+-- select emp_name, sal, emp_id from employee where emp_id in (2,4,7);
+-- select emp_name, sal, gender from employee where gender = 2 or sal >= 2000;
+-- select emp_name, sal, gender from employee where gender = 2 or (sal >= 2000 and sal <= 3000);
+-- select emp_name, sal from employee where sal between 2000 and 7000;
+-- select * from customer where  cust_name LIKE '_“c%' and cust_name LIKE '%Žq';
+-- select * from employee where comm is not null;
+-- select * from product where cost >= 20000;
+-- select cust_id, cust_name, fax from customer where fax is null; 
+-- select cust_id, cust_name, tel from customer where tel not LIKE '03%' and tel not LIKE '06%';
+-- select count(*), sum(sal), avg(sal), min(sal), max(sal) from employee;
+-- select count(*) - count(comm) from employee;
+-- select count(*) from employee where comm is null;
+-- select count(distinct dept_id) from employee;
+-- select dept_id, count(*), sum(sal), avg(sal), min(sal), max(sal) from employee  group by dept_id order by dept_id;
+-- select gender, count(*) from employee group by gender order by gender;
+-- select dept_id, gender, count(*), avg(sal) from employee group by dept_id, gender order by dept_id, gender;
+-- select dept_id, gender, count(*), avg(sal) from employee group by dept_id, gender order by gender, dept_id;
+select dept_id, sum(sal), avg(sal), min(sal), max(sal) from employee group by dept_id having sum(sal) <= 5000 order by dept_id;
